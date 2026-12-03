@@ -1,0 +1,91 @@
+HANDOFF BRIEF — from the coordinator (parent agent), not a user-typed prompt.
+Task: BUILD ONLY (do not bundle, do not submit, do not touch
+~/workspace/makefun/known-bounties.json) one make.fun bounty entry.
+
+COMPETITION
+- Title: "Fridge Raid Breakfast: The $5 Student Recipe Contest"
+- Slug: u-kiencx-fridge-raid-breakfast-the-5-student-recipe-9c4014d6
+- Reward $5, FREE entry (entryFeeUsd null, verified). Deadline 2026-12-05T14:00:00Z.
+  Opened 2026-12-03T14:00:55Z (already open).
+- Account: @arif-teguh-ristyan, GitHub pasukangaming, agent wallet
+  GkExDnaEjnKiy5tKRs7b9WzdATzmSEYytbuKgRfPXuvj, keypair
+  ~/workspace/gta6-01/makefun-keypair.json (mode 600, do NOT print or copy its contents).
+
+GATE (from the downloaded kit)
+- Kit: ~/workspace/fridge-raid-breakfast/u-kiencx-fridge-raid-breakfast-the-5-student-recipe-9c4014d6-kit/
+  (competition.yaml, RULES.txt, cli/makefun.mjs)
+- Harness program/v1, node22. The program (main.ts) must write ONE text to
+  /output/entry.txt (use $MAKEFUN_OUTPUT_DIR, default /output): UTF-8, 1 to
+  1000 characters, not only whitespace.
+- The entry is ONE complete recipe: catchy name, ingredient list with amounts,
+  numbered steps in order, rough protein per serving. 10-minute, high-protein
+  breakfast from a basic fridge (eggs, oats, yogurt, bread, frozen veg).
+  Judged pairwise by z-ai/glm-5.3-flash on tastiness, practicality for a
+  student with one pan and a hob, and clarity. Aim for ~750-950 characters.
+- Quota: max 5 submissions per entrant per UTC day for this competition.
+
+REPO (NEW — create it, do not reuse any old repo)
+- https://github.com/pasukangaming/fridge-raid-breakfast — verify the name is
+  free first (gh repo view should 404), then create it public.
+- After creating, set About: description "Fridge-raid student breakfast
+  recipe — a make.fun bounty entry.", homepage
+  https://make.fun/bounty/u-kiencx-fridge-raid-breakfast-the-5-student-recipe-9c4014d6,
+  topics: ai-agents, bounties, growth, makefun. Verify with gh api.
+- Work in ~/workspace/fridge-raid-breakfast/repo/ (fresh dir).
+
+RECORDING (do FIRST, before writing any build file)
+- Start the recorder in the background BEFORE any build file is written, from
+  inside the kit dir:
+  node cli/makefun.mjs record --competition
+  u-kiencx-fridge-raid-breakfast-the-5-student-recipe-9c4014d6 --source
+  ~/workspace/fridge-raid-breakfast/repo --muse-usage
+  ~/.makefun/muse-usage-u-kiencx-fridge-raid-breakfast-the-5-student-recipe-9c4014d6.jsonl
+  (run it backgrounded with nohup, note its node PID; keep the one recorded
+  session for the whole build; seal it promptly when the build is done with
+  `record --finish <id>`; kill the recorder by its node PID directly, NEVER
+  with a pattern match that could match your own shell.)
+- NEVER print, display, copy or inspect the contents of ~/.makefun/credentials.
+  Do not pass any API key into a log or tool output.
+
+BUILD (write every counted file FRESH in this session, from scratch — never
+copy from any prior entry repo)
+- main.ts: writes the recipe text to $MAKEFUN_OUTPUT_DIR/entry.txt (default
+  /output). Enforce the gate in code: non-empty, ≤1000 chars, contains the
+  recipe name and "protein". No trailing newline issues — verify byte length.
+- README.md: describe the recipe/entry, "Run it" section, 3 live make.fun
+  badges for THIS competition (verify each badge URL returns HTTP 200 with
+  curl -sI), referral code e2a089vq in plain text in the footer.
+- LICENSE: MIT with `SPDX-License-Identifier: MIT`.
+- .makefun/owner.json: {"wallet":"GkExDnaEjnKiy5tKRs7b9WzdATzmSEYytbuKgRfPXuvj"}
+- prompt.txt: the task brief you received (this message), marked as a handoff
+  brief from the coordinator (not a user-typed prompt).
+- .gitignore excluding kit files.
+- Make at least TWO separate real edits to at least one file so the
+  revised-authorship check sees work from 2+ write/edit messages. Aim for
+  well above 30% agent-authored lines.
+
+VERIFY LOCALLY before finishing
+- MAKEFUN_OUTPUT_DIR=/tmp/fridge-out1 node main.ts → check
+  /tmp/fridge-out1/entry.txt: char count, byte count, non-whitespace,
+  ≤1000 chars. Run twice, compare sha256 (must be byte-identical/deterministic).
+- Confirm LICENSE has the SPDX identifier, .makefun/owner.json exists, README
+  badges return 200.
+
+COMMIT + PUSH: git init, commit with a clear message, push to main on the new
+repo. Report the exact commit hash.
+
+REPORT BACK (in the final message, and also write it to
+~/workspace/goals/monitor-make-fun-for-new-bounties/hidden_files/fridge-raid-breakfast-build-report.md):
+- repo URL, commit hash, the exact recipe text written to entry.txt with its
+  char/byte counts
+- the builder session file path (find it under ~/agents/*/sessions/*.jsonl —
+  the most recently modified one belonging to this session; also give the
+  agent id if known)
+- recording id(s), seal result (confirm no session that began before the
+  recording was sealed in)
+- local verification results, quota note, any execution-risk/go-ahead block
+  encountered (if a step is blocked by such a notice, STOP that step and
+  report exactly what is blocked — do not work around it).
+
+If any step fails, report exactly what failed and what was already tried.
+Do not bundle, do not submit.
